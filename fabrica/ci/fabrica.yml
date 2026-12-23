@@ -1,0 +1,25 @@
+name: Fábrica
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  esteira:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Conferir a spec e os portões da demanda
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # Usa o verificador do ramo de destino, para o PR não afrouxar a própria conferência.
+          git worktree add --quiet "$RUNNER_TEMP/base" "$BASE"
+          verificador="$RUNNER_TEMP/base/fabrica/fabrica.py"
+          # Só no PR que instala a fábrica o destino ainda não tem o verificador.
+          [ -f "$verificador" ] || verificador=fabrica/fabrica.py
+          python3 "$verificador" pr --raiz . --base "$BASE"

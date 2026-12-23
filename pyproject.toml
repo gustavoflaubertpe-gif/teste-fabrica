@@ -1,0 +1,49 @@
+[project]
+name = "testefabrica"
+version = "0.1.0"
+description = "TesteFabrica"
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.20",
+    "fastapi>=0.168",
+    "psycopg[binary]>=3.3",
+    "pydantic-settings>=2.16",
+    "pyjwt>=2.10",
+    "sqlalchemy>=2.1",
+    "uvicorn>=0.58",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2",
+    "mypy>=2.5",
+    "pip-audit>=2.10",
+    "pytest>=9.2",
+    "ruff>=0.17",
+    "testcontainers[postgres]>=4.15",
+]
+
+[build-system]
+requires = ["uv_build>=0.9"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["fabrica", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "ASYNC", "DTZ"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests", "migrations"]
+
+[[tool.mypy.overrides]]
+module = "testcontainers.*"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
