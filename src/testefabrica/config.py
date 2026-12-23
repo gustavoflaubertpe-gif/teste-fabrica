@@ -9,3 +9,4 @@ class Config(BaseSettings):
 
     banco_url: str = Field(default=...)
     jwt_segredo: str = Field(default=..., min_length=32)
+# teste
